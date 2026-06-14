@@ -1,0 +1,198 @@
+[
+  {
+    "model": "users.role",
+    "pk": 1,
+    "fields": {
+      "name": "patient",
+      "description": "Utilisateur patient de la plateforme",
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.role",
+    "pk": 2,
+    "fields": {
+      "name": "doctor",
+      "description": "Médecin inscrit et vérifié",
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.role",
+    "pk": 3,
+    "fields": {
+      "name": "pharmacist",
+      "description": "Pharmacien inscrit et vérifié",
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.role",
+    "pk": 4,
+    "fields": {
+      "name": "admin",
+      "description": "Administrateur de la plateforme",
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 1,
+    "fields": {
+      "phone": "+237699000001",
+      "email": "admin@camerdoc.cm",
+      "password": "pbkdf2_sha256$600000$test$hashedpassword=",
+      "role": 4,
+      "is_active": true,
+      "is_verified": true,
+      "is_blocked": false,
+      "is_staff": true,
+      "is_superuser": true,
+      "last_login": null,
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 2,
+    "fields": {
+      "phone": "+237699000002",
+      "email": "patient1@camerdoc.cm",
+      "password": "pbkdf2_sha256$600000$test$hashedpassword=",
+      "role": 1,
+      "is_active": true,
+      "is_verified": true,
+      "is_blocked": false,
+      "is_staff": false,
+      "is_superuser": false,
+      "last_login": null,
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 3,
+    "fields": {
+      "phone": "+237699000003",
+      "email": "patient2@camerdoc.cm",
+      "password": "pbkdf2_sha256$600000$test$hashedpassword=",
+      "role": 1,
+      "is_active": true,
+      "is_verified": true,
+      "is_blocked": false,
+      "is_staff": false,
+      "is_superuser": false,
+      "last_login": null,
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 4,
+    "fields": {
+      "phone": "+237699000004",
+      "email": "doctor1@camerdoc.cm",
+      "password": "pbkdf2_sha256$600000$test$hashedpassword=",
+      "role": 2,
+      "is_active": true,
+      "is_verified": true,
+      "is_blocked": false,
+      "is_staff": false,
+      "is_superuser": false,
+      "last_login": null,
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 5,
+    "fields": {
+      "phone": "+237699000005",
+      "email": "doctor2@camerdoc.cm",
+      "password": "pbkdf2_sha256$600000$test$hashedpassword=",
+      "role": 2,
+      "is_active": true,
+      "is_verified": true,
+      "is_blocked": false,
+      "is_staff": false,
+      "is_superuser": false,
+      "last_login": null,
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 6,
+    "fields": {
+      "phone": "+237699000006",
+      "email": "pharmacist1@camerdoc.cm",
+      "password": "pbkdf2_sha256$600000$test$hashedpassword=",
+      "role": 3,
+      "is_active": true,
+      "is_verified": true,
+      "is_blocked": false,
+      "is_staff": false,
+      "is_superuser": false,
+      "last_login": null,
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "patients.patientprofile",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "first_name": "Paul",
+      "last_name": "KAMGA",
+      "date_of_birth": "1990-05-15",
+      "gender": "male",
+      "avatar": null,
+      "city": "Yaoundé",
+      "neighborhood": "Bastos",
+      "latitude": "3.8800",
+      "longitude": "11.5150",
+      "blood_type": "O+",
+      "height_cm": "175.00",
+      "weight_kg": "70.00",
+      "preferred_language": "fr",
+      "insurance_number": "CNPS-2025-001",
+      "insurance_company": "CNPS",
+      "emergency_contact_name": "Marie KAMGA",
+      "emergency_contact_phone": "+237699111111",
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "patients.patientprofile",
+    "pk": 2,
+    "fields": {
+      "user": 3,
+      "first_name": "Amina",
+      "last_name": "BELLO",
+      "date_of_birth": "1985-08-22",
+      "gender": "female",
+      "avatar": null,
+      "city": "Douala",
+      "neighborhood": "Bonanjo",
+      "latitude": "4.0440",
+      "longitude": "9.7020",
+      "blood_type": "A+",
+      "height_cm": "162.00",
+      "weight_kg": "58.00",
+      "preferred_language": "fr",
+      "insurance_number": "",
+      "insurance_company": "",
+      "emergency_contact_name": "Ibrahim BELLO",
+      "emergency_contact_phone": "+237699222222",
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  }
+]

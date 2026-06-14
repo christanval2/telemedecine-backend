@@ -1,0 +1,472 @@
+[
+  {
+    "model": "facilities.healthfacility",
+    "pk": 1,
+    "fields": {
+      "name": "Hôpital Central de Yaoundé",
+      "type": "hospital",
+      "address": "Rue de l'Hôpital, Centre-ville, Yaoundé",
+      "city": "Yaoundé",
+      "region": "Centre",
+      "latitude": "3.8667",
+      "longitude": "11.5167",
+      "phone": "+237222231533",
+      "email": "contact@hcy.cm",
+      "website": "https://www.hcy.cm",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 2,
+    "fields": {
+      "name": "Hôpital Général de Yaoundé",
+      "type": "hospital",
+      "address": "Quartier du Lac, Yaoundé",
+      "city": "Yaoundé",
+      "region": "Centre",
+      "latitude": "3.8650",
+      "longitude": "11.5200",
+      "phone": "+237222234567",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 3,
+    "fields": {
+      "name": "CHU de Yaoundé",
+      "type": "hospital",
+      "address": "Ngoa-Ekélé, Yaoundé",
+      "city": "Yaoundé",
+      "region": "Centre",
+      "latitude": "3.8700",
+      "longitude": "11.5180",
+      "phone": "+237222312345",
+      "email": "chu@yaoundeuniv.cm",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 4,
+    "fields": {
+      "name": "Clinique de la Cité Verte",
+      "type": "clinic",
+      "address": "Cité Verte, Yaoundé",
+      "city": "Yaoundé",
+      "region": "Centre",
+      "latitude": "3.8734",
+      "longitude": "11.5032",
+      "phone": "+237222217654",
+      "email": "contact@citeverte-clinic.cm",
+      "website": "",
+      "is_open_24h": false,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 5,
+    "fields": {
+      "name": "Pharmacie de la Gare Centrale",
+      "type": "pharmacy",
+      "address": "Avenue Kennedy, Yaoundé",
+      "city": "Yaoundé",
+      "region": "Centre",
+      "latitude": "3.8654",
+      "longitude": "11.5219",
+      "phone": "+237222219876",
+      "email": "",
+      "website": "",
+      "is_open_24h": false,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 6,
+    "fields": {
+      "name": "Pharmacie du Marché Central",
+      "type": "pharmacy",
+      "address": "Marché Central, Yaoundé",
+      "city": "Yaoundé",
+      "region": "Centre",
+      "latitude": "3.8670",
+      "longitude": "11.5200",
+      "phone": "+237222218765",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 7,
+    "fields": {
+      "name": "Laboratoire BIOMEX Yaoundé",
+      "type": "laboratory",
+      "address": "Bastos, Yaoundé",
+      "city": "Yaoundé",
+      "region": "Centre",
+      "latitude": "3.8720",
+      "longitude": "11.5140",
+      "phone": "+237222234321",
+      "email": "biomex@lab.cm",
+      "website": "",
+      "is_open_24h": false,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 8,
+    "fields": {
+      "name": "Hôpital Général de Douala",
+      "type": "hospital",
+      "address": "Boulevard de la République, Douala",
+      "city": "Douala",
+      "region": "Littoral",
+      "latitude": "4.0511",
+      "longitude": "9.7679",
+      "phone": "+237233427343",
+      "email": "hgd@sante.cm",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 9,
+    "fields": {
+      "name": "Hôpital Laquintinie de Douala",
+      "type": "hospital",
+      "address": "Rue Joffre, Douala",
+      "city": "Douala",
+      "region": "Littoral",
+      "latitude": "4.0480",
+      "longitude": "9.7030",
+      "phone": "+237233423456",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 10,
+    "fields": {
+      "name": "Polyclinique de Bonanjo",
+      "type": "clinic",
+      "address": "Bonanjo, Douala",
+      "city": "Douala",
+      "region": "Littoral",
+      "latitude": "4.0440",
+      "longitude": "9.7020",
+      "phone": "+237233421234",
+      "email": "",
+      "website": "",
+      "is_open_24h": false,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 11,
+    "fields": {
+      "name": "Pharmacie Sainte-Thérèse Douala",
+      "type": "pharmacy",
+      "address": "Akwa, Douala",
+      "city": "Douala",
+      "region": "Littoral",
+      "latitude": "4.0612",
+      "longitude": "9.7100",
+      "phone": "+237233456789",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 12,
+    "fields": {
+      "name": "Laboratoire Pasteur Douala",
+      "type": "laboratory",
+      "address": "Bali, Douala",
+      "city": "Douala",
+      "region": "Littoral",
+      "latitude": "4.0500",
+      "longitude": "9.7050",
+      "phone": "+237233412345",
+      "email": "pasteur@labdouala.cm",
+      "website": "",
+      "is_open_24h": false,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 13,
+    "fields": {
+      "name": "Hôpital Régional de Bafoussam",
+      "type": "hospital",
+      "address": "Centre-ville, Bafoussam",
+      "city": "Bafoussam",
+      "region": "Ouest",
+      "latitude": "5.4737",
+      "longitude": "10.4176",
+      "phone": "+237233456123",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 14,
+    "fields": {
+      "name": "Centre de Santé de Bafoussam",
+      "type": "health_center",
+      "address": "Quartier Commercial, Bafoussam",
+      "city": "Bafoussam",
+      "region": "Ouest",
+      "latitude": "5.4720",
+      "longitude": "10.4160",
+      "phone": "+237233457890",
+      "email": "",
+      "website": "",
+      "is_open_24h": false,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 15,
+    "fields": {
+      "name": "Hôpital de District de Limbe",
+      "type": "hospital",
+      "address": "Town, Limbe",
+      "city": "Limbe",
+      "region": "Sud-Ouest",
+      "latitude": "4.0220",
+      "longitude": "9.2040",
+      "phone": "+237233434567",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 16,
+    "fields": {
+      "name": "Hôpital Régional de Garoua",
+      "type": "hospital",
+      "address": "Centre-ville, Garoua",
+      "city": "Garoua",
+      "region": "Nord",
+      "latitude": "9.3070",
+      "longitude": "13.3970",
+      "phone": "+237222567890",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 17,
+    "fields": {
+      "name": "Hôpital Régional de Maroua",
+      "type": "hospital",
+      "address": "Centre-ville, Maroua",
+      "city": "Maroua",
+      "region": "Extrême-Nord",
+      "latitude": "10.5960",
+      "longitude": "14.3240",
+      "phone": "+237222678901",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 18,
+    "fields": {
+      "name": "Hôpital Régional de Ngaoundéré",
+      "type": "hospital",
+      "address": "Plateau, Ngaoundéré",
+      "city": "Ngaoundéré",
+      "region": "Adamaoua",
+      "latitude": "7.3220",
+      "longitude": "13.5840",
+      "phone": "+237222789012",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 19,
+    "fields": {
+      "name": "Hôpital Régional de Bertoua",
+      "type": "hospital",
+      "address": "Centre-ville, Bertoua",
+      "city": "Bertoua",
+      "region": "Est",
+      "latitude": "4.5780",
+      "longitude": "13.6840",
+      "phone": "+237222890123",
+      "email": "",
+      "website": "",
+      "is_open_24h": true,
+      "has_emergency": true,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.healthfacility",
+    "pk": 20,
+    "fields": {
+      "name": "Hôpital de District de Kribi",
+      "type": "hospital",
+      "address": "Bord de mer, Kribi",
+      "city": "Kribi",
+      "region": "Sud",
+      "latitude": "2.9400",
+      "longitude": "9.9070",
+      "phone": "+237222901234",
+      "email": "",
+      "website": "",
+      "is_open_24h": false,
+      "has_emergency": false,
+      "is_active": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 1,
+    "fields": { "facility": 4, "day_of_week": 0, "open_time": "08:00:00", "close_time": "18:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 2,
+    "fields": { "facility": 4, "day_of_week": 1, "open_time": "08:00:00", "close_time": "18:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 3,
+    "fields": { "facility": 4, "day_of_week": 2, "open_time": "08:00:00", "close_time": "18:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 4,
+    "fields": { "facility": 4, "day_of_week": 3, "open_time": "08:00:00", "close_time": "18:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 5,
+    "fields": { "facility": 4, "day_of_week": 4, "open_time": "08:00:00", "close_time": "18:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 6,
+    "fields": { "facility": 4, "day_of_week": 5, "open_time": "09:00:00", "close_time": "13:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 7,
+    "fields": { "facility": 4, "day_of_week": 6, "open_time": null, "close_time": null, "is_closed": true }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 8,
+    "fields": { "facility": 5, "day_of_week": 0, "open_time": "07:30:00", "close_time": "20:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 9,
+    "fields": { "facility": 5, "day_of_week": 1, "open_time": "07:30:00", "close_time": "20:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 10,
+    "fields": { "facility": 5, "day_of_week": 2, "open_time": "07:30:00", "close_time": "20:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 11,
+    "fields": { "facility": 5, "day_of_week": 3, "open_time": "07:30:00", "close_time": "20:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 12,
+    "fields": { "facility": 5, "day_of_week": 4, "open_time": "07:30:00", "close_time": "20:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 13,
+    "fields": { "facility": 5, "day_of_week": 5, "open_time": "08:00:00", "close_time": "18:00:00", "is_closed": false }
+  },
+  {
+    "model": "facilities.facilityhours",
+    "pk": 14,
+    "fields": { "facility": 5, "day_of_week": 6, "open_time": "09:00:00", "close_time": "14:00:00", "is_closed": false }
+  }
+]

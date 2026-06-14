@@ -1,0 +1,322 @@
+[
+  {
+    "model": "prescriptions.medication",
+    "pk": 1,
+    "fields": {
+      "name_commercial": "Coartem",
+      "name_generic": "Artéméther/Luméfantrine",
+      "category": "Antipaludéen",
+      "description": "Traitement combiné de première ligne contre le paludisme simple à P. falciparum",
+      "indications": "Paludisme non compliqué à Plasmodium falciparum",
+      "contraindications": "Hypersensibilité aux composants, grossesse T1, nourrissons < 5 kg",
+      "side_effects": "Nausées, vomissements, maux de tête, vertiges, fatigue",
+      "dosage_forms": "Comprimés 20mg/120mg",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 2,
+    "fields": {
+      "name_commercial": "Artésunate injectable",
+      "name_generic": "Artésunate",
+      "category": "Antipaludéen",
+      "description": "Traitement du paludisme grave par voie injectable",
+      "indications": "Paludisme grave à P. falciparum",
+      "contraindications": "Hypersensibilité à l'artésunate",
+      "side_effects": "Anémie hémolytique retardée, neutropénie",
+      "dosage_forms": "Poudre pour solution injectable 60mg",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 3,
+    "fields": {
+      "name_commercial": "Quinine 300mg",
+      "name_generic": "Quinine",
+      "category": "Antipaludéen",
+      "description": "Antipaludéen historique, utilisé en cas de résistance ou de paludisme grave",
+      "indications": "Paludisme grave, paludisme résistant aux autres traitements",
+      "contraindications": "Troubles du rythme cardiaque, hypoglycémie, myasthénie",
+      "side_effects": "Cinchonisme (acouphènes, vertiges), hypoglycémie, troubles cardiaques",
+      "dosage_forms": "Comprimés 300mg, solution injectable",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 4,
+    "fields": {
+      "name_commercial": "Paracétamol 500mg",
+      "name_generic": "Paracétamol",
+      "category": "Analgésique/Antipyrétique",
+      "description": "Médicament de référence contre la douleur et la fièvre",
+      "indications": "Fièvre, douleurs légères à modérées (céphalées, douleurs musculaires)",
+      "contraindications": "Insuffisance hépatique sévère, allergie au paracétamol",
+      "side_effects": "Hépatotoxicité en cas de surdosage (> 4g/jour)",
+      "dosage_forms": "Comprimés 500mg, sirop 120mg/5ml, suppositoires",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 5,
+    "fields": {
+      "name_commercial": "Ibuprofène 400mg",
+      "name_generic": "Ibuprofène",
+      "category": "AINS/Analgésique",
+      "description": "Anti-inflammatoire non stéroïdien, antidouleur et antipyrétique",
+      "indications": "Douleurs, fièvre, inflammations, dysménorrhée",
+      "contraindications": "Ulcère gastroduodénal, grossesse T3, insuffisance rénale, allergie AINS",
+      "side_effects": "Troubles gastro-intestinaux, maux de tête, vertiges",
+      "dosage_forms": "Comprimés 200mg, 400mg",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 6,
+    "fields": {
+      "name_commercial": "Amoxicilline 500mg",
+      "name_generic": "Amoxicilline",
+      "category": "Antibiotique (pénicilline)",
+      "description": "Antibiotique à large spectre de la famille des bêtalactamines",
+      "indications": "Infections bactériennes ORL, pulmonaires, urinaires, dentaires",
+      "contraindications": "Allergie aux pénicillines, mononucléose infectieuse",
+      "side_effects": "Diarrhée, nausées, éruption cutanée, candidose",
+      "dosage_forms": "Gélules 250mg, 500mg — Suspension buvable 125mg/5ml",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 7,
+    "fields": {
+      "name_commercial": "Flagyl 500mg",
+      "name_generic": "Métronidazole",
+      "category": "Antibiotique/Antiparasitaire",
+      "description": "Antibiotique actif contre les bactéries anaérobies et les parasites",
+      "indications": "Amibiase, trichomonase, giardiase, infections à bactéries anaérobies",
+      "contraindications": "Grossesse T1, antécédents d'atteinte neurologique",
+      "side_effects": "Nausées, goût métallique, vertiges, urines foncées",
+      "dosage_forms": "Comprimés 250mg, 500mg — Suspension 125mg/5ml",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 8,
+    "fields": {
+      "name_commercial": "Ciprofloxacine 500mg",
+      "name_generic": "Ciprofloxacine",
+      "category": "Antibiotique (fluoroquinolone)",
+      "description": "Antibiotique fluoroquinolone à large spectre",
+      "indications": "Infections urinaires, gastro-intestinales, respiratoires, osseuses",
+      "contraindications": "Grossesse, enfants < 18 ans, épilepsie, tendinopathie",
+      "side_effects": "Troubles digestifs, tendinite, photosensibilité, vertiges",
+      "dosage_forms": "Comprimés 250mg, 500mg, 750mg",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 9,
+    "fields": {
+      "name_commercial": "Cotrimoxazole 960mg",
+      "name_generic": "Sulfaméthoxazole + Triméthoprime",
+      "category": "Antibiotique",
+      "description": "Association antibiotique bactéricide à large spectre",
+      "indications": "Infections urinaires, respiratoires, prophylaxie VIH/SIDA",
+      "contraindications": "Allergie aux sulfamides, insuffisance rénale ou hépatique sévère",
+      "side_effects": "Éruption cutanée, troubles hématologiques, troubles digestifs",
+      "dosage_forms": "Comprimés 480mg, 960mg — Suspension pédiatrique",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 10,
+    "fields": {
+      "name_commercial": "Orasel SRO",
+      "name_generic": "Sels de Réhydratation Orale",
+      "category": "Antidiarrhéique/Réhydratant",
+      "description": "Solution de réhydratation orale pour prévenir et traiter la déshydratation",
+      "indications": "Diarrhée aiguë, déshydratation par vomissements, chaleur excessive",
+      "contraindications": "Vomissements intenses empêchant la prise orale",
+      "side_effects": "Rares : nausées si pris trop vite",
+      "dosage_forms": "Sachets de poudre à dissoudre dans 1L d'eau",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 11,
+    "fields": {
+      "name_commercial": "Vitamine C 500mg",
+      "name_generic": "Acide ascorbique",
+      "category": "Vitamine",
+      "description": "Vitamine C essentielle pour le système immunitaire",
+      "indications": "Carence en vitamine C, soutien immunitaire, antioxydant",
+      "contraindications": "Lithiase oxalique, hémochromatose",
+      "side_effects": "Diarrhée à forte dose, lithiase urinaire",
+      "dosage_forms": "Comprimés effervescents 500mg, 1000mg",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 12,
+    "fields": {
+      "name_commercial": "Sulfate de fer 300mg",
+      "name_generic": "Sulfate ferreux",
+      "category": "Antianémique",
+      "description": "Supplément en fer pour traiter les carences martiales",
+      "indications": "Anémie ferriprive, carence en fer, grossesse",
+      "contraindications": "Hémochromatose, anémie hémolytique, ulcère gastrique",
+      "side_effects": "Constipation, selles noires, douleurs épigastriques",
+      "dosage_forms": "Comprimés 300mg",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 13,
+    "fields": {
+      "name_commercial": "Cétirizine 10mg",
+      "name_generic": "Cétirizine",
+      "category": "Antihistaminique",
+      "description": "Antihistaminique de 2e génération non sédatif",
+      "indications": "Rhinite allergique, urticaire, conjonctivite allergique",
+      "contraindications": "Insuffisance rénale sévère, hypersensibilité à la cétirizine",
+      "side_effects": "Somnolence légère, bouche sèche, maux de tête",
+      "dosage_forms": "Comprimés 10mg, sirop 5mg/5ml",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 14,
+    "fields": {
+      "name_commercial": "Fluconazole 150mg",
+      "name_generic": "Fluconazole",
+      "category": "Antifongique",
+      "description": "Antifongique triazolé pour traiter les candidoses",
+      "indications": "Candidoses oro-pharyngées, vaginales, cryptococcose",
+      "contraindications": "Association avec cisapride ou terfénadine, insuffisance hépatique",
+      "side_effects": "Troubles digestifs, céphalées, éruption cutanée",
+      "dosage_forms": "Gélules 50mg, 100mg, 150mg, 200mg",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 15,
+    "fields": {
+      "name_commercial": "Metformine 500mg",
+      "name_generic": "Metformine",
+      "category": "Antidiabétique",
+      "description": "Biguanide, traitement de référence du diabète de type 2",
+      "indications": "Diabète de type 2, syndrome des ovaires polykystiques",
+      "contraindications": "Insuffisance rénale sévère, acidose métabolique, alcoolisme",
+      "side_effects": "Troubles gastro-intestinaux, acidose lactique (rare)",
+      "dosage_forms": "Comprimés 500mg, 850mg, 1000mg",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 16,
+    "fields": {
+      "name_commercial": "Amlodipine 5mg",
+      "name_generic": "Amlodipine",
+      "category": "Antihypertenseur",
+      "description": "Inhibiteur calcique pour le traitement de l'hypertension",
+      "indications": "Hypertension artérielle, angor stable",
+      "contraindications": "Choc cardiogénique, hypotension sévère, sténose aortique",
+      "side_effects": "Œdèmes périphériques, céphalées, bouffées vasomotrices",
+      "dosage_forms": "Comprimés 5mg, 10mg",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 17,
+    "fields": {
+      "name_commercial": "Albendazole 400mg",
+      "name_generic": "Albendazole",
+      "category": "Antiparasitaire",
+      "description": "Anthelminthique à large spectre",
+      "indications": "Ascaridiose, ankylostomiase, oxyurose, lambliase, hydatidose",
+      "contraindications": "Grossesse, hypersensibilité au benzimidazole",
+      "side_effects": "Troubles digestifs, céphalées, élévation des transaminases",
+      "dosage_forms": "Comprimés 400mg, suspension buvable 400mg/20ml",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 18,
+    "fields": {
+      "name_commercial": "Doxycycline 100mg",
+      "name_generic": "Doxycycline",
+      "category": "Antibiotique (tétracycline)",
+      "description": "Antibiotique tétracycline à large spectre, utilisé en prophylaxie du paludisme",
+      "indications": "Infections respiratoires, MST, prophylaxie antipaludéenne, rickettsioses",
+      "contraindications": "Grossesse, enfants < 8 ans, allergie aux tétracyclines",
+      "side_effects": "Photosensibilité, troubles digestifs, œsophagite",
+      "dosage_forms": "Gélules 100mg",
+      "requires_prescription": true,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 19,
+    "fields": {
+      "name_commercial": "Acide folique 5mg",
+      "name_generic": "Acide folique",
+      "category": "Vitamine B9",
+      "description": "Vitamine essentielle pour la synthèse de l'ADN et la croissance cellulaire",
+      "indications": "Prévention des malformations du tube neural, anémie mégaloblastique, grossesse",
+      "contraindications": "Tumeurs malignes folate-dépendantes",
+      "side_effects": "Très rares à doses thérapeutiques",
+      "dosage_forms": "Comprimés 5mg",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "prescriptions.medication",
+    "pk": 20,
+    "fields": {
+      "name_commercial": "Lopéramide 2mg",
+      "name_generic": "Lopéramide",
+      "category": "Antidiarrhéique",
+      "description": "Ralentit le transit intestinal en cas de diarrhée aiguë",
+      "indications": "Diarrhée aiguë non infectieuse, diarrhée du voyageur",
+      "contraindications": "Diarrhée sanglante, colite infectieuse, enfants < 2 ans",
+      "side_effects": "Constipation, crampes abdominales, nausées",
+      "dosage_forms": "Gélules 2mg",
+      "requires_prescription": false,
+      "created_at": "2025-01-01T00:00:00Z"
+    }
+  }
+]

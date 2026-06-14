@@ -1,0 +1,222 @@
+[
+  {
+    "model": "doctors.specialty",
+    "pk": 1,
+    "fields": {
+      "name": "Médecine générale",
+      "description": "Médecin de famille, prise en charge globale du patient",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 2,
+    "fields": {
+      "name": "Pédiatrie",
+      "description": "Médecine des enfants et adolescents",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 3,
+    "fields": {
+      "name": "Cardiologie",
+      "description": "Maladies du cœur et du système cardiovasculaire",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 4,
+    "fields": {
+      "name": "Dermatologie",
+      "description": "Maladies de la peau, des cheveux et des ongles",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 5,
+    "fields": {
+      "name": "Gynécologie",
+      "description": "Santé de la femme et obstétrique",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 6,
+    "fields": {
+      "name": "Neurologie",
+      "description": "Maladies du système nerveux",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 7,
+    "fields": {
+      "name": "Ophtalmologie",
+      "description": "Maladies des yeux et de la vision",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 8,
+    "fields": {
+      "name": "ORL",
+      "description": "Oreille, nez, gorge et chirurgie cervico-faciale",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 9,
+    "fields": {
+      "name": "Infectiologie",
+      "description": "Maladies infectieuses et tropicales",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.specialty",
+    "pk": 10,
+    "fields": {
+      "name": "Pneumologie",
+      "description": "Maladies des poumons et des voies respiratoires",
+      "icon_url": ""
+    }
+  },
+  {
+    "model": "doctors.doctorprofile",
+    "pk": 1,
+    "fields": {
+      "user": 4,
+      "first_name": "Jean",
+      "last_name": "MBOCK",
+      "date_of_birth": "1975-03-10",
+      "gender": "male",
+      "avatar": null,
+      "license_number": "CM-MED-2024-001",
+      "specialty": 1,
+      "years_experience": 15,
+      "bio": "Médecin généraliste expérimenté, spécialisé dans les maladies tropicales et la médecine préventive. Formé à l'Université de Yaoundé I.",
+      "hospital_name": "Hôpital Central de Yaoundé",
+      "hospital_address": "Rue de l'Hôpital, Centre-ville, Yaoundé",
+      "city": "Yaoundé",
+      "latitude": "3.8667",
+      "longitude": "11.5167",
+      "consultation_fee": "5000.00",
+      "urgent_fee": "8000.00",
+      "night_fee": "10000.00",
+      "is_available": true,
+      "is_verified": true,
+      "average_rating": "4.70",
+      "total_reviews": 128,
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "doctors.doctorprofile",
+    "pk": 2,
+    "fields": {
+      "user": 5,
+      "first_name": "Alice",
+      "last_name": "FOUDA",
+      "date_of_birth": "1980-07-25",
+      "gender": "female",
+      "avatar": null,
+      "license_number": "CM-MED-2024-002",
+      "specialty": 9,
+      "years_experience": 12,
+      "bio": "Infectiologue spécialisée dans le paludisme, la typhoïde et les maladies tropicales. Membre de la Société Camerounaise de Médecine Tropicale.",
+      "hospital_name": "Hôpital Général de Douala",
+      "hospital_address": "Boulevard de la République, Douala",
+      "city": "Douala",
+      "latitude": "4.0511",
+      "longitude": "9.7679",
+      "consultation_fee": "7000.00",
+      "urgent_fee": "12000.00",
+      "night_fee": "15000.00",
+      "is_available": true,
+      "is_verified": true,
+      "average_rating": "4.85",
+      "total_reviews": 95,
+      "created_at": "2025-01-01T00:00:00Z",
+      "updated_at": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "doctors.doctorlanguage",
+    "pk": 1,
+    "fields": { "doctor": 1, "language": "Français" }
+  },
+  {
+    "model": "doctors.doctorlanguage",
+    "pk": 2,
+    "fields": { "doctor": 1, "language": "Anglais" }
+  },
+  {
+    "model": "doctors.doctorlanguage",
+    "pk": 3,
+    "fields": { "doctor": 1, "language": "Ewondo" }
+  },
+  {
+    "model": "doctors.doctorlanguage",
+    "pk": 4,
+    "fields": { "doctor": 2, "language": "Français" }
+  },
+  {
+    "model": "doctors.doctorlanguage",
+    "pk": 5,
+    "fields": { "doctor": 2, "language": "Anglais" }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 1,
+    "fields": { "doctor": 1, "day_of_week": 0, "start_time": "08:00:00", "end_time": "17:00:00", "is_active": true }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 2,
+    "fields": { "doctor": 1, "day_of_week": 1, "start_time": "08:00:00", "end_time": "17:00:00", "is_active": true }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 3,
+    "fields": { "doctor": 1, "day_of_week": 2, "start_time": "08:00:00", "end_time": "17:00:00", "is_active": true }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 4,
+    "fields": { "doctor": 1, "day_of_week": 3, "start_time": "08:00:00", "end_time": "17:00:00", "is_active": true }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 5,
+    "fields": { "doctor": 1, "day_of_week": 4, "start_time": "08:00:00", "end_time": "13:00:00", "is_active": true }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 6,
+    "fields": { "doctor": 2, "day_of_week": 0, "start_time": "09:00:00", "end_time": "18:00:00", "is_active": true }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 7,
+    "fields": { "doctor": 2, "day_of_week": 1, "start_time": "09:00:00", "end_time": "18:00:00", "is_active": true }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 8,
+    "fields": { "doctor": 2, "day_of_week": 3, "start_time": "09:00:00", "end_time": "18:00:00", "is_active": true }
+  },
+  {
+    "model": "doctors.doctoravailability",
+    "pk": 9,
+    "fields": { "doctor": 2, "day_of_week": 5, "start_time": "09:00:00", "end_time": "13:00:00", "is_active": true }
+  }
+]
