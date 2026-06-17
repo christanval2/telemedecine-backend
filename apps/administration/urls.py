@@ -6,6 +6,7 @@ urlpatterns = [
     path("dashboard/",                      views.DashboardView.as_view(),            name="admin-dashboard"),
 
     # Gestion utilisateurs
+    path("roles/",                          views.RoleListView.as_view(),           name="admin-roles"),
     path("users/",                          views.UserListView.as_view(),             name="admin-users"),
     path("users/<int:pk>/",                 views.UserDetailAdminView.as_view(),      name="admin-user-detail"),
     path("users/<int:pk>/toggle-block/",    views.ToggleUserBlockView.as_view(),      name="admin-toggle-block"),

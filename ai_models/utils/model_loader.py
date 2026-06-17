@@ -57,7 +57,7 @@ class ModelLoader:
 class _DummyModel:
     """Modèle factice pour le développement sans modèle entraîné."""
 
-    def predict(self, x):
+    def predict(self, x, *args, **kwargs):
         import numpy as np
         # Retourne des probabilités uniformes
         if hasattr(x, 'shape'):

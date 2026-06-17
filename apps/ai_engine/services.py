@@ -10,7 +10,7 @@ from ai_models.malaria_detector.predictor import MalariaPredictor
 from ai_models.ocr_engine.extractor import OCRExtractor
 from ai_models.skin_analyzer.predictor import SkinPredictor
 from ai_models.lab_analyzer.parser import LabParser
-from .models import AISymptomSession, AIImageAnalysis, MedicalImage
+from .models import AISymptomSession, AIDiagnosis, AIRecommendation, AIImageAnalysis, MedicalImage
 from django.utils import timezone
 
 logger = logging.getLogger(__name__)
@@ -42,7 +42,26 @@ class AIService:
             predictions = self.symptom_predictor.predict(symptoms_text)
             urgency     = self._compute_urgency(predictions)
             session.ai_raw_output = {'predictions': predictions, 'urgency': urgency}
+            session.severity_level = urgency
             session.save()
+            for rank, prediction in enumerate(predictions[:settings.AI_MAX_DIAGNOSES], start=1):
+                AIDiagnosis.objects.update_or_create(
+                    session=session,
+                    rank=rank,
+                    defaults={
+                        "disease_name": prediction.get("disease") or prediction.get("label") or "Inconnu",
+                        "probability":  prediction.get("probability") or 0,
+                    },
+                )
+            AIRecommendation.objects.update_or_create(
+                session=session,
+                defaults={
+                    "urgency_level":  urgency,
+                    "recommendation": "Urgences" if urgency in ("red", "critical") else "Consultation recommandée" if urgency == "yellow" else "Surveillance",
+                    "advice_text":    self._get_advice(predictions, urgency),
+                    "first_aid_tips": predictions[0].get("first_aid", "") if predictions else "",
+                },
+            )
             return {
                 'session_id':    session.id,
                 'diagnoses':     predictions[:settings.AI_MAX_DIAGNOSES],

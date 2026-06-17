@@ -7,6 +7,27 @@ from .models import DrugStock, DrugOrder
 from .serializers import DrugStockSerializer, DrugOrderSerializer
 from apps.users.permissions import IsPatient, IsPharmacist
 from apps.pharmacists.models import PharmacistProfile
+from apps.facilities.models import HealthFacility
+
+
+def resolve_pharmacist_from_id(raw_id):
+    if not raw_id:
+        return None
+
+    pharmacist = PharmacistProfile.objects.filter(id=raw_id).first()
+    if pharmacist:
+        return pharmacist
+
+    facility = HealthFacility.objects.filter(id=raw_id, type="pharmacy").first()
+    if facility:
+        profiles = list(PharmacistProfile.objects.filter(pharmacy_name=facility.name))
+        for profile in profiles:
+            if profile.drug_stocks.filter(is_available=True, quantity__gt=0).exists():
+                return profile
+        if profiles:
+            return profiles[0]
+
+    return get_object_or_404(PharmacistProfile, id=raw_id)
 
 
 class DrugStockListView(generics.ListAPIView):
@@ -14,9 +35,13 @@ class DrugStockListView(generics.ListAPIView):
     serializer_class   = DrugStockSerializer
     permission_classes = [IsAuthenticated]
 
+    def get_pharmacist(self):
+        return resolve_pharmacist_from_id(self.kwargs.get("pharmacist_id"))
+
     def get_queryset(self):
+        pharmacist = self.get_pharmacist()
         return DrugStock.objects.filter(
-            pharmacist_id=self.kwargs["pharmacist_id"],
+            pharmacist=pharmacist,
             is_available=True, quantity__gt=0
         ).select_related("medication")
 
@@ -57,9 +82,26 @@ class OrderCreateView(generics.CreateAPIView):
     serializer_class   = DrugOrderSerializer
     permission_classes = [IsAuthenticated, IsPatient]
 
+    def create(self, request, *args, **kwargs):
+        data = dict(request.data)
+        pharmacist = resolve_pharmacist_from_id(request.data.get("pharmacist"))
+        patient = request.user.patient_profile
+
+        data["pharmacist"] = pharmacist.id
+        data["patient"] = patient.id
+        for item in data.get("items", []):
+            quantity = int(item.get("quantity", 0))
+            unit_price = item.get("unit_price", 0)
+            item["subtotal"] = quantity * float(unit_price)
+
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        return Response(serializer.data, status=status.HTTP_201_CREATED, headers=headers)
+
     def perform_create(self, serializer):
-        patient = self.request.user.patient_profile
-        serializer.save(patient=patient)
+        serializer.save()
 
 
 class OrderListView(generics.ListAPIView):

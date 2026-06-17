@@ -37,6 +37,12 @@ FACILITIES = [
      "city": "Yaoundé", "region": "Centre",
      "latitude": 3.8670, "longitude": 11.5200,
      "is_open_24h": True},
+    {"name": "Pharmacie Test CamerDoc",         "type": "pharmacy",
+     "city": "Yaoundé", "region": "Centre",
+     "address": "Yaoundé, Cameroun",
+     "latitude": 3.8667, "longitude": 11.5167,
+     "phone": "+237699000006",
+     "is_open_24h": True},
     {"name": "Laboratoire BIOMEX Yaoundé",          "type": "laboratory",
      "city": "Yaoundé", "region": "Centre",
      "latitude": 3.8720, "longitude": 11.5140},
@@ -131,3 +137,4 @@ def seed():
 
 if __name__ == "__main__":
     seed()
+

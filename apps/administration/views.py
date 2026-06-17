@@ -12,9 +12,9 @@ from django.db.models import Count, Sum, Q
 from .models import AdminAction, SystemLog, AppSetting
 from .serializers import (
     AdminActionSerializer, SystemLogSerializer, AppSettingSerializer,
-    UserAdminSerializer, DashboardStatsSerializer,
+    UserAdminSerializer, RoleAdminSerializer, DashboardStatsSerializer,
 )
-from apps.users.models import User
+from apps.users.models import User, Role
 from apps.users.permissions import IsAdminUser
 
 
@@ -63,6 +63,13 @@ class DashboardView(APIView):
 
 
 # ─── Gestion utilisateurs ─────────────────────────────────────────────────────
+
+class RoleListView(generics.ListAPIView):
+    """Liste des rôles avec le nombre d'utilisateurs."""
+    serializer_class   = RoleAdminSerializer
+    permission_classes = [IsAuthenticated, IsAdminUser]
+    queryset           = Role.objects.all()
+
 
 class UserListView(generics.ListAPIView):
     """Liste de tous les utilisateurs."""
@@ -118,7 +125,7 @@ class VerifyDoctorView(APIView):
 
     def post(self, request, pk):
         from apps.doctors.models import DoctorProfile
-        doctor = DoctorProfile.objects.get(pk=pk)
+        doctor = DoctorProfile.objects.get(user_id=pk)
         doctor.is_verified      = True
         doctor.user.is_verified = True
         doctor.user.save(update_fields=["is_verified"])
@@ -246,7 +253,7 @@ class SystemLogListView(generics.ListAPIView):
             qs = qs.filter(level=level)
         if svc:
             qs = qs.filter(service__icontains=svc)
-        return qs[:500]
+        return qs
 
 
 class AdminActionLogView(generics.ListAPIView):

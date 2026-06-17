@@ -10,6 +10,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
     doctor_name  = serializers.CharField(source="doctor.full_name",  read_only=True)
     status_label = serializers.CharField(source="get_status_display", read_only=True)
     type_label   = serializers.CharField(source="get_type_display",   read_only=True)
+    consultation_id = serializers.IntegerField(source="consultation.id", read_only=True)
 
     class Meta:
         model  = Appointment
@@ -17,7 +18,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "id","patient","patient_name","doctor","doctor_name",
             "appointment_date","start_time","end_time","type","type_label",
             "status","status_label","reason","cancellation_reason",
-            "cancelled_by","created_at",
+            "cancelled_by","consultation_id","created_at",
         ]
         read_only_fields = ["id","patient","status","created_at"]
 

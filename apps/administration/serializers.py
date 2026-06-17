@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from apps.users.serializers import UserSerializer
-from apps.users.models import User
+from apps.users.models import User, Role
 from .models import AdminAction, SystemLog, AppSetting
 
 
@@ -35,6 +35,17 @@ class UserAdminSerializer(serializers.ModelSerializer):
         model  = User
         fields = ["id","phone","email","role_name","is_active",
                   "is_verified","is_blocked","created_at","last_login"]
+
+
+class RoleAdminSerializer(serializers.ModelSerializer):
+    users_count = serializers.SerializerMethodField()
+
+    class Meta:
+        model  = Role
+        fields = ["id","name","description","users_count"]
+
+    def get_users_count(self, obj):
+        return obj.users.count()
 
 
 class DashboardStatsSerializer(serializers.Serializer):

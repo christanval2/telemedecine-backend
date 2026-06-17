@@ -29,7 +29,20 @@ class SymptomPreprocessor:
             self._load_tokenizer(tokenizer_path)
             logger.info(f"Tokenizer chargé : {tokenizer_path}")
         else:
-            logger.warning("Tokenizer non trouvé. Fit requis avant utilisation.")
+            logger.warning("Tokenizer non trouvé. Vocabulaire de secours utilisé.")
+            self._fit_fallback_tokenizer()
+
+    def _fit_fallback_tokenizer(self):
+        from .diseases import DISEASES
+        texts = []
+        for disease in DISEASES:
+            texts.extend([
+                disease.get("label", ""),
+                disease.get("name", ""),
+                *disease.get("symptoms", []),
+                disease.get("first_aid", ""),
+            ])
+        self.fit(texts)
 
     def _load_tokenizer(self, path: Path):
         with open(path, "r", encoding="utf-8") as f:

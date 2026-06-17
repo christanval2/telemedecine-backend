@@ -8,6 +8,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
+from django.conf import settings
 from django.contrib.auth import authenticate
 from django.utils import timezone
 from datetime import timedelta
@@ -37,8 +38,11 @@ class RegisterView(generics.CreateAPIView):
         OTPCode.objects.create(user=user, code=otp, type=OTPCode.REGISTRATION,
                                expires_at=timezone.now() + timedelta(minutes=10))
         send_otp_sms(user.phone, otp)
-        return Response({'message': 'Compte créé. Code OTP envoyé par SMS.',
-                         'user_id': user.id}, status=status.HTTP_201_CREATED)
+        payload = {'message': 'Compte créé. Code OTP envoyé par SMS.',
+                   'user_id': user.id}
+        if getattr(settings, 'SMS_BACKEND', 'twilio') == 'test':
+            payload['otp_code'] = otp
+        return Response(payload, status=status.HTTP_201_CREATED)
 
 
 class VerifyOTPView(APIView):
@@ -54,6 +58,28 @@ class VerifyOTPView(APIView):
         user.save()
         tokens = get_tokens_for_user(user)
         return Response({'message': 'Compte vérifié avec succès.', **tokens})
+
+
+class ResendRegistrationOTPView(APIView):
+    """Renvoi du code OTP d'inscription"""
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        phone = request.data.get('phone')
+        if not phone:
+            return Response({'error': 'Téléphone requis.'}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            user = User.objects.get(phone=phone, is_verified=False)
+        except User.DoesNotExist:
+            return Response({'message': 'Si ce numéro existe, un code a été renvoyé.'})
+        otp = generate_otp()
+        OTPCode.objects.create(user=user, code=otp, type=OTPCode.REGISTRATION,
+                               expires_at=timezone.now() + timedelta(minutes=10))
+        send_otp_sms(user.phone, otp)
+        payload = {'message': 'Code OTP renvoyé par SMS.'}
+        if getattr(settings, 'SMS_BACKEND', 'twilio') == 'test':
+            payload['otp_code'] = otp
+        return Response(payload)
 
 
 class LoginView(APIView):

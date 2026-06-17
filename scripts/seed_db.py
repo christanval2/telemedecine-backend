@@ -121,6 +121,75 @@ def seed_facilities():
         print(f"  {'✅ Créé' if created else '⏭ Existant'} : {f['name']}")
 
 
+def seed_sample_pharmacist():
+    from apps.users.models import User, Role
+    from apps.pharmacists.models import PharmacistProfile
+    from apps.facilities.models import HealthFacility
+
+    role, _ = Role.objects.get_or_create(name=Role.PHARMACIST)
+    user, created = User.objects.get_or_create(
+        phone="+237699000006",
+        defaults={
+            "email": "pharmacist@camerdoc.cm",
+            "role": role,
+            "is_active": True,
+            "is_verified": True,
+        }
+    )
+    if created:
+        user.set_password("Pharmacist@2025!")
+        user.save()
+    elif not user.check_password("Pharmacist@2025!"):
+        user.set_password("Pharmacist@2025!")
+        user.save()
+
+    profile, _ = PharmacistProfile.objects.get_or_create(
+        user=user,
+        defaults={
+            "first_name": "Test",
+            "last_name": "Pharmacist",
+            "license_number": "CM-PHARM-2025-006",
+            "pharmacy_name": "Pharmacie Test CamerDoc",
+            "pharmacy_address": "Yaoundé, Cameroun",
+            "city": "Yaoundé",
+            "latitude": 3.8667,
+            "longitude": 11.5167,
+            "phone": "+237699000006",
+            "is_open_24h": True,
+            "has_delivery": True,
+            "is_verified": True,
+        }
+    )
+    if not profile.pharmacy_name:
+        profile.pharmacy_name = "Pharmacie Test CamerDoc"
+        profile.pharmacy_address = "Yaoundé, Cameroun"
+        profile.city = "Yaoundé"
+        profile.latitude = 3.8667
+        profile.longitude = 11.5167
+        profile.phone = "+237699000006"
+        profile.is_open_24h = True
+        profile.has_delivery = True
+        profile.is_verified = True
+        profile.save()
+
+    HealthFacility.objects.update_or_create(
+        name="Pharmacie Test CamerDoc",
+        defaults={
+            "type": "pharmacy",
+            "address": "Yaoundé, Cameroun",
+            "city": "Yaoundé",
+            "region": "Centre",
+            "phone": "+237699000006",
+            "latitude": 3.8667,
+            "longitude": 11.5167,
+            "is_active": True,
+            "is_open_24h": True,
+            "has_emergency": False,
+        }
+    )
+    print("  OK Pharmacien/pharmacie exemple créé : +237699000006")
+
+
 def seed_app_settings():
     from apps.administration.models import AppSetting
     settings_data = [
@@ -151,6 +220,10 @@ if __name__ == "__main__":
     seed_sample_doctor()
     print("\n🏨 Établissements de santé :")
     seed_facilities()
+    print("\n Pharmacien/pharmacie exemple :")
+    seed_sample_pharmacist()
     print("\n⚙️ Paramètres application :")
     seed_app_settings()
     print("\n✅ Base de données initialisée avec succès !\n")
+
+

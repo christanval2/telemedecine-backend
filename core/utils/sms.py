@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 
 def send_sms(phone: str, message: str) -> bool:
     backend = getattr(settings, "SMS_BACKEND", "twilio")
+    if backend == "test":
+        logger.info(f"SMS TEST pour {phone} : {message}")
+        return True
     if backend == "twilio":
         return _send_twilio(phone, message)
     elif backend == "orange":
