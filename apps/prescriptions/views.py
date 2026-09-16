@@ -22,7 +22,9 @@ class PrescriptionCreateView(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         doctor = self.request.user.doctor_profile
-        serializer.save(doctor=doctor)
+        prescription = serializer.save(doctor=doctor)
+        from apps.notifications.tasks import notify_prescription_created
+        notify_prescription_created(prescription.id)
 
 
 class PrescriptionListView(generics.ListAPIView):

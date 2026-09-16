@@ -5,6 +5,13 @@ Orchestre tous les modèles TensorFlow
 import logging
 from ai_models.utils.text_utils import normalize_text
 from django.conf import settings
+from core.utils.llm import (
+    ask_llm,
+    image_advice_prompt,
+    image_advice_system,
+    symptom_advice_prompt,
+    symptom_advice_system,
+)
 from ai_models.symptom_classifier.predictor import SymptomPredictor
 from ai_models.malaria_detector.predictor import MalariaPredictor
 from ai_models.ocr_engine.extractor import OCRExtractor
@@ -58,7 +65,7 @@ class AIService:
                 defaults={
                     "urgency_level":  urgency,
                     "recommendation": "Urgences" if urgency in ("red", "critical") else "Consultation recommandée" if urgency == "yellow" else "Surveillance",
-                    "advice_text":    self._get_advice(predictions, urgency),
+                    "advice_text":    self._get_advice(predictions, urgency, symptoms_text, context or {}),
                     "first_aid_tips": predictions[0].get("first_aid", "") if predictions else "",
                 },
             )
@@ -67,7 +74,7 @@ class AIService:
                 'diagnoses':     predictions[:settings.AI_MAX_DIAGNOSES],
                 'urgency_level': urgency,
                 'urgency_label': URGENCY_LEVELS[urgency],
-                'advice':        self._get_advice(predictions, urgency),
+                'advice':        self._get_advice(predictions, urgency, symptoms_text, context or {}),
                 'created_at':    session.created_at,
             }
         except Exception as e:
@@ -97,6 +104,7 @@ class AIService:
                 'parasitemia_rate': result.get('parasitemia_rate'),
                 'plasmodium_type':  result.get('plasmodium_type'),
                 'recommendation':   self._malaria_recommendation(result),
+                'llm_advice':       self._llm_image_advice('malaria_detection', result),
                 'image_id':         medical_image.id,
             }
         except Exception as e:
@@ -112,6 +120,7 @@ class AIService:
             image=image_file,
         )
         result = self.ocr_extractor.extract(image_file)
+        result['llm_advice'] = self._llm_image_advice('prescription_ocr', result)
         return {'image_id': medical_image.id, **result}
 
     # ─── Peau ───────────────────────────────────────────────────
@@ -123,6 +132,7 @@ class AIService:
             image=image_file,
         )
         result = self.skin_predictor.predict(image_file)
+        result['llm_advice'] = self._llm_image_advice('skin_analysis', result)
         return {'image_id': medical_image.id, **result}
 
     # ─── Résultats labo ─────────────────────────────────────────
@@ -134,9 +144,13 @@ class AIService:
             image=image_file,
         )
         result = self.lab_parser.parse(image_file)
+        result['llm_advice'] = self._llm_image_advice('lab_result', result)
         return {'image_id': medical_image.id, **result}
 
     # ─── Helpers privés ─────────────────────────────────────────
+    def _llm_image_advice(self, analysis_type: str, result: dict) -> str:
+        return ask_llm(image_advice_prompt(analysis_type, result), image_advice_system())
+
     def _compute_urgency(self, predictions):
         CRITICAL = ['meningite', 'septicemie', 'accident vasculaire cerebral']
         RED      = ['paludisme grave', 'cholera', 'pneumonie severe', 'appendicite']
@@ -147,7 +161,13 @@ class AIService:
         if any(d in top for d in YELLOW):   return 'yellow'
         return 'green'
 
-    def _get_advice(self, predictions, urgency):
+    def _get_advice(self, predictions, urgency, symptoms_text='', context=None):
+        llm_text = ask_llm(
+            symptom_advice_prompt(symptoms_text, predictions, urgency),
+            symptom_advice_system(),
+        )
+        if llm_text:
+            return llm_text
         advices = {
             'green':    'Reposez-vous, hydratez-vous bien. Consultez si les symptômes persistent plus de 48h.',
             'yellow':   'Prenez rendez-vous avec un médecin dans les 24h. Évitez l\'automédication.',

@@ -12,7 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-dev-key')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1,10.83.44.84,testserver').split(',')
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1,192.168.111.84,10.42.4.84,10.83.44.84,testserver').split(',')
 
 # ──────────────────────────────────────────
 # APPLICATIONS
@@ -241,7 +241,7 @@ EMAIL_PORT = int(os.getenv('EMAIL_PORT', 587))
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
-DEFAULT_FROM_EMAIL = 'CamerDoc <noreply@camerdoc.cm>'
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 # ──────────────────────────────────────────
 # SMS (Twilio / Orange API)
@@ -270,6 +270,14 @@ MALARIA_DETECTOR_PATH = AI_MODELS_DIR / 'malaria_detector'
 SKIN_ANALYZER_PATH = AI_MODELS_DIR / 'skin_analyzer'
 AI_CONFIDENCE_THRESHOLD = 0.65
 AI_MAX_DIAGNOSES = 5
+AI_LLM_PROVIDER = os.getenv('AI_LLM_PROVIDER', 'gemini')
+AI_LLM_TIMEOUT = int(os.getenv('AI_LLM_TIMEOUT', '15'))
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
+GROQ_API_KEY = os.getenv('GROQ_API_KEY')
+CEREBRAS_API_KEY = os.getenv('CEREBRAS_API_KEY')
+GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-2.0-flash')
+GROQ_MODEL = os.getenv('GROQ_MODEL', 'llama-3.1-8b-instant')
+CEREBRAS_MODEL = os.getenv('CEREBRAS_MODEL', 'gpt-oss-120b')
 
 # ──────────────────────────────────────────
 # CORS

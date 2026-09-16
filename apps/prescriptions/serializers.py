@@ -12,6 +12,12 @@ class MedicationSerializer(serializers.ModelSerializer):
 
 class PrescriptionItemSerializer(serializers.ModelSerializer):
     medication_detail = MedicationSerializer(source="medication", read_only=True)
+    dosage = serializers.CharField(allow_blank=True, required=False)
+    frequency = serializers.CharField(allow_blank=True, required=False)
+    duration_days = serializers.IntegerField(allow_null=True, required=False)
+    quantity = serializers.IntegerField(allow_null=True, required=False)
+    special_instructions = serializers.CharField(allow_blank=True, required=False)
+    route = serializers.CharField(allow_blank=True, required=False)
 
     class Meta:
         model  = PrescriptionItem
@@ -34,6 +40,17 @@ class PrescriptionSerializer(serializers.ModelSerializer):
             "notes","issued_at","valid_until","items",
         ]
         read_only_fields = ["id","prescription_number","qr_code_url","issued_at","doctor"]
+
+    def validate(self, attrs):
+        consultation = attrs.get("consultation")
+        patient = attrs.get("patient")
+
+        if consultation and patient and consultation.patient != patient:
+            raise serializers.ValidationError({
+                "patient": "Le patient ne correspond pas à cette consultation."
+            })
+
+        return attrs
 
     def create(self, validated_data):
         items_data = validated_data.pop("items", [])

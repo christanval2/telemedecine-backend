@@ -9,7 +9,7 @@ from rest_framework.throttling import AnonRateThrottle
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 from django.conf import settings
-from django.contrib.auth import authenticate
+from django.core.mail import send_mail
 from django.utils import timezone
 from datetime import timedelta
 from .models import User, OTPCode
@@ -17,7 +17,6 @@ from .serializers import (
     RegisterSerializer, LoginSerializer, OTPVerifySerializer,
     ChangePasswordSerializer, UserSerializer,
 )
-from core.utils.sms import send_otp_sms
 from core.utils.generators import generate_otp
 import logging
 
@@ -37,10 +36,10 @@ class RegisterView(generics.CreateAPIView):
         otp  = generate_otp()
         OTPCode.objects.create(user=user, code=otp, type=OTPCode.REGISTRATION,
                                expires_at=timezone.now() + timedelta(minutes=10))
-        send_otp_sms(user.phone, otp)
-        payload = {'message': 'Compte créé. Code OTP envoyé par SMS.',
+        sent = send_registration_otp_email(user, otp)
+        payload = {'message': 'Compte créé. Code OTP envoyé par email.' if sent else 'Compte créé. Code OTP généré.',
                    'user_id': user.id}
-        if getattr(settings, 'SMS_BACKEND', 'twilio') == 'test':
+        if sent and getattr(settings, 'SMS_BACKEND', 'twilio') == 'test':
             payload['otp_code'] = otp
         return Response(payload, status=status.HTTP_201_CREATED)
 
@@ -50,14 +49,18 @@ class VerifyOTPView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
+        logger.info(f"OTP verify request user_id={request.data.get('user_id')} code_len={len(str(request.data.get('code', '')))}")
         serializer = OTPVerifySerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        user = serializer.validated_data['user']
-        user.is_active   = True
-        user.is_verified = True
-        user.save()
-        tokens = get_tokens_for_user(user)
-        return Response({'message': 'Compte vérifié avec succès.', **tokens})
+        if serializer.is_valid():
+            user = serializer.validated_data['user']
+            logger.info(f"OTP verify success user_id={user.id}")
+            user.is_active   = True
+            user.is_verified = True
+            user.save()
+            tokens = get_tokens_for_user(user)
+            return Response({'message': 'Compte vérifié avec succès.', **tokens})
+        logger.warning(f"OTP verify failed user_id={request.data.get('user_id')} errors={serializer.errors}")
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 class ResendRegistrationOTPView(APIView):
@@ -65,19 +68,22 @@ class ResendRegistrationOTPView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        phone = request.data.get('phone')
-        if not phone:
-            return Response({'error': 'Téléphone requis.'}, status=status.HTTP_400_BAD_REQUEST)
+        identifier = request.data.get('email') or request.data.get('phone')
+        if not identifier:
+            return Response({'error': 'Email ou téléphone requis.'}, status=status.HTTP_400_BAD_REQUEST)
         try:
-            user = User.objects.get(phone=phone, is_verified=False)
+            user = User.objects.get(email=identifier, is_verified=False)
         except User.DoesNotExist:
-            return Response({'message': 'Si ce numéro existe, un code a été renvoyé.'})
+            try:
+                user = User.objects.get(phone=identifier, is_verified=False)
+            except User.DoesNotExist:
+                return Response({'message': 'Si cet email ou numéro existe, un code a été renvoyé.'})
         otp = generate_otp()
         OTPCode.objects.create(user=user, code=otp, type=OTPCode.REGISTRATION,
                                expires_at=timezone.now() + timedelta(minutes=10))
-        send_otp_sms(user.phone, otp)
-        payload = {'message': 'Code OTP renvoyé par SMS.'}
-        if getattr(settings, 'SMS_BACKEND', 'twilio') == 'test':
+        sent = send_registration_otp_email(user, otp)
+        payload = {'message': 'Code OTP renvoyé par email.' if sent else 'Code OTP généré.'}
+        if sent and getattr(settings, 'SMS_BACKEND', 'twilio') == 'test':
             payload['otp_code'] = otp
         return Response(payload)
 
@@ -147,6 +153,21 @@ class RequestPasswordResetView(APIView):
         except User.DoesNotExist:
             pass  # Sécurité : ne pas révéler si le numéro existe
         return Response({'message': 'Si ce numéro existe, un code a été envoyé.'})
+
+
+def send_registration_otp_email(user, otp):
+    recipient = user.email or user.phone
+    if not recipient or "@" not in recipient:
+        return False
+    send_mail(
+        "CamerDoc - Code de vérification",
+        f"Votre code de vérification CamerDoc est : {otp}\nValide 10 minutes.",
+        settings.DEFAULT_FROM_EMAIL,
+        [recipient],
+        fail_silently=False,
+    )
+    logger.info(f"OTP email envoyé à {recipient}")
+    return True
 
 
 def get_tokens_for_user(user):

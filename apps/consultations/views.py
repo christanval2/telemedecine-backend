@@ -54,7 +54,7 @@ class CancelAppointmentView(APIView):
         appt.save()
         # Notification à l'autre partie
         from apps.notifications.tasks import notify_appointment_cancelled
-        notify_appointment_cancelled.delay(appt.id, role)
+        notify_appointment_cancelled(appt.id, role)
         return Response({"message": "Rendez-vous annulé."})
 
 
@@ -75,6 +75,8 @@ class ConsultationStartView(APIView):
         )
         appt.status = "completed"
         appt.save()
+        from apps.notifications.tasks import notify_consultation_started
+        notify_consultation_started(consultation.id)
         return Response(ConsultationSerializer(consultation).data, status=201)
 
 
@@ -100,6 +102,8 @@ class ConsultationEndView(APIView):
             consultation.duration_minutes = int(delta.total_seconds() / 60)
         consultation.status = "completed"
         consultation.save()
+        from apps.notifications.tasks import notify_consultation_ended
+        notify_consultation_ended(consultation.id)
         return Response(ConsultationSerializer(consultation).data)
 
 
@@ -121,7 +125,23 @@ class SendMessageView(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         consultation = get_object_or_404(Consultation, pk=self.kwargs["pk"])
-        serializer.save(sender=self.request.user, consultation=consultation)
+        message = serializer.save(sender=self.request.user, consultation=consultation)
+        self.notify_other(message)
+
+    def notify_other(self, message):
+        consultation = message.consultation
+        other_user = (
+            consultation.patient.user
+            if message.sender == consultation.doctor.user
+            else consultation.doctor.user
+        )
+        from apps.notifications.services import NotificationService
+        NotificationService().send_push(
+            user=other_user,
+            title="Nouveau message de consultation",
+            body=message.content[:120] or "Un nouveau message a été envoyé.",
+            data={"type": "new_message", "consultation_id": consultation.id},
+        )
 
 
 class DoctorReviewCreateView(generics.CreateAPIView):

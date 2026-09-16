@@ -1,3 +1,4 @@
+from datetime import date
 from rest_framework import serializers
 from django.utils import timezone
 from .models import Appointment, Consultation, ConsultationMessage, DoctorReview
@@ -20,7 +21,13 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "status","status_label","reason","cancellation_reason",
             "cancelled_by","consultation_id","created_at",
         ]
-        read_only_fields = ["id","patient","status","created_at"]
+        read_only_fields = ["id","patient","created_at"]
+
+    def validate_status(self, value):
+        allowed = ["pending", "confirmed", "completed", "cancelled", "no_show"]
+        if value not in allowed:
+            raise serializers.ValidationError("Statut invalide.")
+        return value
 
 
 class AppointmentCreateSerializer(serializers.ModelSerializer):
@@ -36,7 +43,10 @@ class AppointmentCreateSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         patient = self.context["request"].user.patient_profile
-        return Appointment.objects.create(patient=patient, status="pending", **validated_data)
+        appointment = Appointment.objects.create(patient=patient, status="pending", **validated_data)
+        from apps.notifications.tasks import notify_appointment_created
+        notify_appointment_created(appointment.id)
+        return appointment
 
 
 class ConsultationMessageSerializer(serializers.ModelSerializer):
@@ -52,6 +62,7 @@ class ConsultationSerializer(serializers.ModelSerializer):
     messages     = ConsultationMessageSerializer(many=True, read_only=True)
     patient_name = serializers.CharField(source="patient.full_name", read_only=True)
     doctor_name  = serializers.CharField(source="doctor.full_name",  read_only=True)
+    follow_up_date = serializers.CharField(required=False, allow_blank=True, allow_null=True)
 
     class Meta:
         model  = Consultation
@@ -62,6 +73,14 @@ class ConsultationSerializer(serializers.ModelSerializer):
             "doctor_notes","follow_up_needed","follow_up_date","status","messages","created_at",
         ]
         read_only_fields = ["id","patient","doctor","created_at"]
+
+    def validate_follow_up_date(self, value):
+        if value in (None, ""):
+            return None
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            raise serializers.ValidationError("La date doit être au format YYYY-MM-DD.")
 
 
 class DoctorReviewSerializer(serializers.ModelSerializer):

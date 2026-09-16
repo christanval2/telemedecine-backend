@@ -26,6 +26,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
         data = json.loads(text_data)
         if data.get("type") == "message":
             msg = await self.save_message(data["content"])
+            await self.notify_other(msg)
             await self.channel_layer.group_send(
                 self.room, {
                     "type":      "chat_message",
@@ -65,3 +66,18 @@ class ChatConsumer(AsyncWebsocketConsumer):
             sender=self.user,
             content=content,
         )
+
+    @database_sync_to_async
+    def notify_other(self, message):
+        from .models import ConversationParticipant
+        from apps.notifications.services import NotificationService
+        other = ConversationParticipant.objects.filter(
+            conversation_id=message.conversation_id
+        ).exclude(user=message.sender).first()
+        if other:
+            NotificationService().send_push(
+                user=other.user,
+                title="Nouveau message",
+                body=message.content[:120] or "Un nouveau message a été envoyé.",
+                data={"type": "new_message", "conversation_id": message.conversation_id},
+            )

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from django.contrib.auth import authenticate
+from django.db import models
 from django.utils import timezone
 from datetime import timedelta
 from .models import User, Role, OTPCode
@@ -33,8 +33,10 @@ class RegisterSerializer(serializers.ModelSerializer):
         fields = ["phone", "email", "password", "role_name"]
 
     def validate(self, attrs):
-        if not attrs.get("phone") and not attrs.get("email"):
-            raise serializers.ValidationError("Téléphone ou email requis.")
+        if not attrs.get("email"):
+            raise serializers.ValidationError("Email requis.")
+        if not attrs.get("phone"):
+            raise serializers.ValidationError("Téléphone requis.")
         return attrs
 
     def create(self, validated_data):
@@ -55,12 +57,14 @@ class LoginSerializer(serializers.Serializer):
         identifier = phone or email
         if not identifier:
             raise serializers.ValidationError("Téléphone ou email requis.")
-        user = authenticate(
-            request=self.context.get("request"),
-            username=identifier,
-            password=password
-        )
-        if not user:
+        lookup = models.Q(phone=identifier) | models.Q(email__iexact=identifier)
+        try:
+            user = User.objects.get(lookup)
+        except User.DoesNotExist:
+            raise serializers.ValidationError("Identifiants incorrects.")
+        except User.MultipleObjectsReturned:
+            raise serializers.ValidationError("Identifiants incorrects.")
+        if not user.check_password(password):
             raise serializers.ValidationError("Identifiants incorrects.")
         if user.is_blocked:
             raise serializers.ValidationError("Compte suspendu.")
@@ -69,16 +73,30 @@ class LoginSerializer(serializers.Serializer):
 
 
 class OTPVerifySerializer(serializers.Serializer):
-    user_id = serializers.IntegerField()
+    user_id = serializers.IntegerField(required=False)
+    phone   = serializers.CharField(required=False, allow_blank=True)
+    email   = serializers.EmailField(required=False, allow_blank=True)
     code    = serializers.CharField(max_length=6)
 
     def validate(self, attrs):
+        user_id = attrs.get("user_id")
+        phone   = attrs.get("phone")
+        email   = attrs.get("email")
+        if not user_id and not phone and not email:
+            raise serializers.ValidationError("user_id, email ou téléphone requis.")
         try:
-            user = User.objects.get(id=attrs["user_id"])
+            if user_id:
+                user = User.objects.get(id=user_id)
+            elif email:
+                user = User.objects.get(email__iexact=email)
+            else:
+                user = User.objects.get(phone=phone)
         except User.DoesNotExist:
             raise serializers.ValidationError("Utilisateur introuvable.")
+        except User.MultipleObjectsReturned:
+            raise serializers.ValidationError("Utilisateur introuvable.")
         otp = OTPCode.objects.filter(
-            user=user, code=attrs["code"],
+            user=user, type=OTPCode.REGISTRATION, code=attrs["code"],
             is_used=False, expires_at__gt=timezone.now()
         ).last()
         if not otp:
